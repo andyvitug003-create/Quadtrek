@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadTrek - Hiking Van Reservation System</title>
+  <!-- Google Fonts for formal serif style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top navigation -->
+  <header class="navbar">
+    <div class="nav-wrap">
+      <a href="#" class="logo" onclick="showPage('home'); return false;">
+        <span class="logo-badge">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M2 18 L9 6 L14 14 L17 9 L22 18 Z" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>QuadTrek</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" id="nav-home" class="active" onclick="showPage('home'); return false;">Home</a>
+        <a href="#" id="nav-mountains" onclick="showPage('mountains'); return false;">Mountains</a>
+        <a href="#" id="nav-bookings" onclick="showPage('bookings'); return false;">My Bookings</a>
+        <a href="#" id="nav-about" onclick="showPage('about'); return false;">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home page -->
+  <main id="page-home" class="page-slide">
+    <section class="hero">
+      <div class="hero-bg active" style="background-image: url('images/hero-mountain.jpg');"></div>
+      <div class="hero-bg" style="background-image: url('images/hero-van.jpg');"></div>
+      <div class="hero-bg" style="background-image: url('images/mt-pulag.jpg');"></div>
+      <div class="hero-fade"></div>
+      <div class="container hero-inner">
+        <span class="pill-eyebrow">Philippine Mountain Shuttles</span>
+        <h1>Your ride to the summit starts here.</h1>
+        <p class="hero-lead">
+          Reserve a seat on a hiking van, check live seat availability,
+          and learn the story behind every mountain.
+        </p>
+
+        <!-- Quick Stats Strip -->
+        <div class="hero-stats">
+          <div class="hero-stat-box">
+            <strong>6</strong>
+            <span>Featured Peaks</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>14</strong>
+            <span>Seats per Van</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>24/7</strong>
+            <span>Online Booking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Choose Your Mountain (Cards right below hero) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <h2>Choose your mountain</h2>
+            <p>Check live van seat availability or read each mountain's background and history.</p>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill active" onclick="filterMountains('all')">All</button>
+            <button type="button" class="filter-pill" onclick="filterMountains('Easy')">Easy</button>
+            <button type="button" class="filter-pill" onclick="filterMountains('Moderate')">Moderate</button>
+            <button type="button" class="filter-pill" onclick="filterMountains('Difficult')">Difficult</button>
+            <button type="button" class="filter-pill" onclick="filterMountains('Extreme')">Extreme</button>
+          </div>
+        </div>
+        <div id="homeMountainList" class="mountain-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- My Bookings page -->
+  <section id="page-bookings" class="page-slide section alt-bg hidden slide-offset">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2>Booking Confirmation History</h2>
+          <p>View your confirmed reservations, reopen receipts, or cancel a booking with a reason. Cancelled seats are returned immediately.</p>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="clearAllBookings()">Clear History</button>
+      </div>
+      <div id="bookingHistoryList" class="history-list"></div>
+    </div>
+  </section>
+
+  <!-- About page -->
+  <section id="page-about" class="page-slide section alt-bg hidden slide-offset">
+    <div class="container">
+      <div class="section-head">
+        <h2>About QuadTrek</h2>
+        <p>Dedicated 14-seater mountain vans paired with verified Philippine mountain heritage, difficulty ratings, and trail safety guides.</p>
+      </div>
+      <div class="info-grid about-grid">
+        <div class="card about-item">
+          <h3>Reliable Mountain Shuttles</h3>
+          <p>Air-conditioned 14-seater vans with real-time seat tracking so every trip departs smoothly without overbooking.</p>
+        </div>
+        <div class="card about-item">
+          <h3>Mountain Heritage &amp; Safety</h3>
+          <p>Every peak profile shares its cultural background, trail conditions, 1-9 difficulty scale, and essential safety reminders.</p>
+        </div>
+        <div class="card about-item">
+          <h3>Instant 24/7 Booking</h3>
+          <p>No account or login needed. Reserve your seat anytime with instant booking confirmation.</p>
+        </div>
+      </div>
+      <div class="section-head">
+        <h2>Contact &amp; Dispatch</h2>
+        <p>Reach out to our expedition desk anytime for group inquiries or mountain shuttle assistance.</p>
+      </div>
+      <div class="info-grid">
+        <div class="card"><strong>Dispatch Terminal</strong><p>123 Pine Trail Avenue, Cubao, Quezon City</p></div>
+        <div class="card"><strong>Official Email</strong><p>quadtrek.bookings@gmail.com</p></div>
+        <div class="card"><strong>Hotline &amp; Hours</strong><p>+63 917 555 0192 (Open 24 Hours / 7 Days a Week - Book Anytime)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mountains page -->
+  <section id="page-mountains" class="page-slide section hidden slide-offset">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2>Choose your mountain</h2>
+          <p>Select a destination to check van seat availability or read its mountain history.</p>
+        </div>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" onclick="filterMountains('all')">All</button>
+          <button type="button" class="filter-pill" onclick="filterMountains('Easy')">Easy</button>
+          <button type="button" class="filter-pill" onclick="filterMountains('Moderate')">Moderate</button>
+          <button type="button" class="filter-pill" onclick="filterMountains('Difficult')">Difficult</button>
+          <button type="button" class="filter-pill" onclick="filterMountains('Extreme')">Extreme</button>
+        </div>
+      </div>
+      <div id="mountainList" class="mountain-grid"></div>
+    </div>
+  </section>
+
+  <!-- Mountain detail and booking page -->
+  <section id="page-detail" class="page-slide hidden">
+    <!-- Scenic Full-Width Mountain Banner -->
+    <div id="detailHeroBanner" class="detail-hero">
+      <div class="container detail-hero-inner">
+        <button type="button" class="btn-back-light" onclick="showPage('mountains')">&larr; Back to Mountains</button>
+        <h1 id="detailName" class="detail-hero-title"></h1>
+        <p id="detailLocation" class="detail-hero-loc"></p>
+        <div class="detail-pills">
+          <span class="glass-pill">&#9650; <span id="detailElevation"></span></span>
+          <span class="glass-pill" id="detailDifficulty"></span>
+          <span class="glass-pill">&#128339; <span id="detailDuration"></span></span>
+          <span class="glass-pill">&#128181; <span id="detailPrice"></span> / person</span>
+          <span class="glass-pill">&#128656; 14 seats per van</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container detail-body-wrap">
+      <!-- Two Tabs: Availability & Booking | History -->
+      <div class="detail-tabs">
+        <button type="button" id="tab-booking" class="detail-tab active" onclick="switchDetailTab('booking')">&#128197; Availability &amp; Booking</button>
+        <button type="button" id="tab-history" class="detail-tab" onclick="switchDetailTab('history')">&#128220; History</button>
+      </div>
+
+      <!-- TAB 1: AVAILABILITY & BOOKING (Calendar + Van Slots + Details) -->
+      <div id="panel-booking">
+        <div class="steps-bar">
+          <span id="step-1" class="step-item active"><span class="step-num">1</span> Pick a day</span>
+          <span id="step-2" class="step-item"><span class="step-num">2</span> Choose a van</span>
+          <span id="step-3" class="step-item"><span class="step-num">3</span> Your details</span>
+        </div>
+
+        <div class="booking-split">
+          <!-- Left: Interactive Monthly Calendar -->
+          <div class="card calendar-card">
+            <div class="cal-header">
+              <button type="button" class="cal-nav" onclick="changeMonth(-1)" aria-label="Previous month">&lsaquo;</button>
+              <h3 id="calendarMonthLabel">Month Year</h3>
+              <button type="button" class="cal-nav" onclick="changeMonth(1)" aria-label="Next month">&rsaquo;</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+            </div>
+            <div id="calendarGrid" class="cal-grid"></div>
+            <div class="cal-legend">
+              <span><i class="dot dot-avail"></i> Available</span>
+              <span><i class="dot dot-low"></i> Low seats</span>
+              <span><i class="dot dot-full"></i> Full</span>
+              <span><i class="dot dot-past"></i> Past</span>
+            </div>
+          </div>
+
+          <!-- Right: Van Slots & Passenger Booking Form -->
+          <div class="card slots-card">
+            <h3>Van slots</h3>
+            <p id="selectedDateLabel" class="slots-hint">Pick a green or yellow date on the calendar to see available vans.</p>
+
+            <!-- Clickable Departure Van Slots -->
+            <div id="vanSlotsList" class="van-slots-list"></div>
+
+            <!-- Booking Form (appears once a date & available van slot are selected) -->
+            <form id="bookingForm" class="booking-subform hidden" novalidate>
+              <hr>
+              <h3 class="form-heading">Reservation &amp; Passenger Details</h3>
+
+              <div class="form-row-2">
+                <div>
+                  <label for="pickupLocation">Pick-up Location</label>
+                  <select id="pickupLocation" required>
+                    <option value="MOA (SM Mall of Asia)">MOA (SM Mall of Asia)</option>
+                    <option value="Greenfield District">Greenfield District</option>
+                    <option value="Cubao Terminal">Cubao Terminal</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="seatCount">Number of Seats</label>
+                  <input type="number" id="seatCount" min="1" max="14" value="1" required>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <div class="info-line">
+                  <span>Selected Trip</span>
+                  <strong id="selectedTripSummary">-</strong>
+                </div>
+                <div class="info-line">
+                  <span>Assigned Van</span>
+                  <strong id="assignedVanText">-</strong>
+                </div>
+                <div class="info-line">
+                  <span>Remaining Seats</span>
+                  <span><strong id="availableSeatsText">0</strong> <span id="vanStatusBadge" class="status available">AVAILABLE</span></span>
+                </div>
+                <div class="info-line">
+                  <span>Fare per Seat</span>
+                  <strong id="pricePerSeatText">₱0</strong>
+                </div>
+              </div>
+
+              <div class="total-box">
+                <span>Estimated Total Fare</span>
+                <strong id="totalPriceText">₱0</strong>
+              </div>
+
+              <label for="customerName">Full Name</label>
+              <input type="text" id="customerName" placeholder="e.g., Juan Dela Cruz" required>
+
+              <div class="form-row-2">
+                <div>
+                  <label for="customerEmail">Gmail or Email Address</label>
+                  <input type="email" id="customerEmail" placeholder="e.g., juan@gmail.com" required>
+                </div>
+                <div>
+                  <label for="customerPhone">Phone Number</label>
+                  <input type="tel" id="customerPhone" placeholder="e.g., 09171234567" required>
+                </div>
+              </div>
+
+              <p id="formError" class="error hidden"></p>
+              <button type="submit" id="confirmBtn" class="btn btn-green full">Confirm Reservation</button>
+              <button type="button" id="resetBtn" class="btn btn-outline full" style="margin-top:8px;">Reset Demo Bookings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: HISTORY & QUICK FACTS -->
+      <div id="panel-history" class="hidden">
+        <div class="history-split">
+          <div class="card detail-info">
+            <h3>Overview</h3>
+            <p id="detailDesc"></p>
+
+            <h3>Mountain Background &amp; History</h3>
+            <div id="detailHistory"></div>
+
+            <h3>Trail Information</h3>
+            <p id="detailTrail"></p>
+
+            <h3>Safety Reminders</h3>
+            <ul id="detailSafety"></ul>
+          </div>
+
+          <div class="card quick-facts-card">
+            <img id="quickFactsImg" src="" alt="" class="quick-facts-img">
+            <div class="quick-facts-body">
+              <h3>Quick facts</h3>
+              <div class="fact-row"><span>Elevation</span><strong id="qfElevation"></strong></div>
+              <div class="fact-row"><span>Location</span><strong id="qfLocation"></strong></div>
+              <div class="fact-row"><span>Difficulty</span><strong id="qfDifficulty"></strong></div>
+              <div class="fact-row"><span>Duration</span><strong id="qfDuration"></strong></div>
+              <div class="fact-row"><span>Van Fare</span><strong id="qfPrice"></strong></div>
+              <div class="fact-row"><span>Pick-up Points</span><strong>MOA, Greenfield, Cubao</strong></div>
+              <button type="button" class="btn-check full" style="margin-top:16px;" onclick="switchDetailTab('booking')">Book a van seat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">&copy; 2026 QuadTrek - Hiking Van Reservation &amp; Mountain Guide</div>
+  </footer>
+
+  <!-- Booking receipt popup -->
+  <div id="receiptSection" class="receipt-modal hidden">
+    <div id="receiptCard" class="card receipt-box receipt-pop">
+      <button type="button" class="receipt-close no-print" onclick="closeReceipt()">&times;</button>
+      <p class="form-kicker" style="text-align:center;">Official Confirmation</p>
+      <h2 style="text-align:center; margin-bottom:14px;">QuadTrek Booking Receipt</h2>
+      <div id="receiptDetails"></div>
+      <div class="btn-row no-print" style="margin-top:20px;">
+        <button type="button" onclick="printReceipt()" class="btn btn-green">Print Receipt</button>
+        <button type="button" onclick="downloadReceipt()" class="btn btn-brown">Download Receipt</button>
+        <button type="button" onclick="backToHome()" class="btn btn-outline">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel booking popup -->
+  <div id="cancelModal" class="receipt-modal hidden">
+    <div class="card receipt-box receipt-pop">
+      <button type="button" class="receipt-close" onclick="closeCancelModal()">&times;</button>
+      <p class="form-kicker" style="text-align:center;">Reservation Cancellation</p>
+      <h2 style="text-align:center; margin-bottom:10px;">Cancel Booking</h2>
+      <p id="cancelBookingSummary" class="slots-hint" style="text-align:center;"></p>
+
+      <form id="cancelForm" class="booking-subform" novalidate>
+        <label for="cancelReasonSelect">Reason for Cancellation</label>
+        <select id="cancelReasonSelect">
+          <option value="Change of schedule">Change of schedule</option>
+          <option value="Weather concerns">Weather concerns</option>
+          <option value="Personal or medical emergency">Personal or medical emergency</option>
+          <option value="Booked wrong date or mountain">Booked wrong date or mountain</option>
+          <option value="Other">Other (specify below)</option>
+        </select>
+
+        <label for="cancelReasonNote">Additional Details / Reason</label>
+        <textarea id="cancelReasonNote" rows="3" placeholder="Please share the reason for cancelling your seat..."></textarea>
+
+        <p id="cancelError" class="error hidden"></p>
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="submit" class="btn btn-danger">Confirm Cancellation</button>
+          <button type="button" class="btn btn-outline" onclick="closeCancelModal()">Keep Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
